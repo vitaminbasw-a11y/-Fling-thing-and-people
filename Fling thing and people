@@ -1,0 +1,281 @@
+-- UB Hub Mobile | Version: 5.2.0
+local UBHubMobile = {}
+
+-- Services
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+
+-- Variables
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+
+-- GUI Creation
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "UBHubMobileGUI"
+screenGui.Parent = CoreGui
+screenGui.ResetOnSpawn = false
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 320, 0, 450)
+mainFrame.Position = UDim2.new(0.5, -160, 0.5, -225)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+-- Title Bar
+local titleBar = Instance.new("Frame")
+titleBar.Size = UDim2.new(1, 0, 0, 40)
+titleBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+titleBar.BorderSizePixel = 0
+titleBar.Parent = mainFrame
+
+local titleText = Instance.new("TextLabel")
+titleText.Size = UDim2.new(1, 0, 1, 0)
+titleText.Text = "UB Hub Mobile | Version: 5.2.0"
+titleText.TextColor3 = Color3.new(1, 1, 1)
+titleText.BackgroundTransparency = 1
+titleText.Font = Enum.Font.SourceSansBold
+titleText.TextSize = 18
+titleText.Parent = titleBar
+
+-- Close Button
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 40, 0, 40)
+closeButton.Position = UDim2.new(1, -40, 0, 0)
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.new(1, 1, 1)
+closeButton.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+closeButton.BorderSizePixel = 0
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.TextSize = 18
+closeButton.Parent = titleBar
+
+-- Tab Buttons
+local tabButtonsFrame = Instance.new("Frame")
+tabButtonsFrame.Size = UDim2.new(1, 0, 0, 40)
+tabButtonsFrame.Position = UDim2.new(0, 0, 0, 40)
+tabButtonsFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+tabButtonsFrame.BorderSizePixel = 0
+tabButtonsFrame.Parent = mainFrame
+
+local homeButton = Instance.new("TextButton")
+homeButton.Size = UDim2.new(0.5, 0, 1, 0)
+homeButton.Position = UDim2.new(0, 0, 0, 0)
+homeButton.Text = "Home"
+homeButton.TextColor3 = Color3.new(1, 1, 1)
+homeButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+homeButton.BorderSizePixel = 0
+homeButton.Font = Enum.Font.SourceSans
+homeButton.TextSize = 16
+homeButton.Parent = tabButtonsFrame
+
+local combatButton = Instance.new("TextButton")
+combatButton.Size = UDim2.new(0.5, 0, 1, 0)
+combatButton.Position = UDim2.new(0.5, 0, 0, 0)
+combatButton.Text = "Combat"
+combatButton.TextColor3 = Color3.new(1, 1, 1)
+combatButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+combatButton.BorderSizePixel = 0
+combatButton.Font = Enum.Font.SourceSans
+combatButton.TextSize = 16
+combatButton.Parent = tabButtonsFrame
+
+-- Content Frame
+local contentFrame = Instance.new("Frame")
+contentFrame.Size = UDim2.new(1, -20, 1, -90)
+contentFrame.Position = UDim2.new(0, 10, 0, 90)
+contentFrame.BackgroundTransparency = 1
+contentFrame.Parent = mainFrame
+
+-- Combat Tab Content
+local combatContent = Instance.new("ScrollingFrame")
+combatContent.Size = UDim2.new(1, 0, 1, 0)
+combatContent.BackgroundTransparency = 1
+combatContent.ScrollBarThickness = 6
+combatContent.Visible = true
+combatContent.Parent = contentFrame
+
+local combatLayout = Instance.new("UIListLayout")
+combatLayout.Padding = UDim.new(0, 8)
+combatLayout.Parent = combatContent
+
+-- Combat Features Section
+local combatFeaturesSection = Instance.new("TextLabel")
+combatFeaturesSection.Size = UDim2.new(1, 0, 0, 25)
+combatFeaturesSection.Text = "Combat Features"
+combatFeaturesSection.TextColor3 = Color3.new(1, 1, 1)
+combatFeaturesSection.BackgroundTransparency = 1
+combatFeaturesSection.Font = Enum.Font.SourceSansBold
+combatFeaturesSection.TextSize = 18
+combatFeaturesSection.TextXAlignment = Enum.TextXAlignment.Left
+combatFeaturesSection.Parent = combatContent
+
+-- Fling Feature
+local flingFrame = Instance.new("Frame")
+flingFrame.Size = UDim2.new(1, 0, 0, 120)
+flingFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+flingFrame.BorderSizePixel = 0
+flingFrame.Parent = combatContent
+
+local flingTitle = Instance.new("TextLabel")
+flingTitle.Size = UDim2.new(1, -10, 0, 25)
+flingTitle.Position = UDim2.new(0, 10, 0, 5)
+flingTitle.Text = "Fling Thing and People"
+flingTitle.TextColor3 = Color3.new(1, 1, 1)
+flingTitle.BackgroundTransparency = 1
+flingTitle.Font = Enum.Font.SourceSansSemibold
+flingTitle.TextSize = 16
+flingTitle.TextXAlignment = Enum.TextXAlignment.Left
+flingTitle.Parent = flingFrame
+
+local flingToggle = Instance.new("TextButton")
+flingToggle.Size = UDim2.new(0, 70, 0, 25)
+flingToggle.Position = UDim2.new(1, -80, 0, 5)
+flingToggle.Text = "OFF"
+flingToggle.TextColor3 = Color3.new(1, 1, 1)
+flingToggle.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+flingToggle.BorderSizePixel = 0
+flingToggle.Font = Enum.Font.SourceSans
+flingToggle.TextSize = 14
+flingToggle.Parent = flingFrame
+
+local flingKeybind = Instance.new("TextLabel")
+flingKeybind.Size = UDim2.new(1, -10, 0, 25)
+flingKeybind.Position = UDim2.new(0, 10, 0, 35)
+flingKeybind.Text = "Activation: Touch Target"
+flingKeybind.TextColor3 = Color3.new(0.8, 0.8, 0.8)
+flingKeybind.BackgroundTransparency = 1
+flingKeybind.Font = Enum.Font.SourceSans
+flingKeybind.TextSize = 14
+flingKeybind.TextXAlignment = Enum.TextXAlignment.Left
+flingKeybind.Parent = flingFrame
+
+local flingDescription = Instance.new("TextLabel")
+flingDescription.Size = UDim2.new(1, -10, 0, 50)
+flingDescription.Position = UDim2.new(0, 10, 0, 60)
+flingDescription.Text = "Throw players and objects with extreme force. Touch any player to fling them!"
+flingDescription.TextColor3 = Color3.new(0.7, 0.7, 0.7)
+flingDescription.BackgroundTransparency = 1
+flingDescription.Font = Enum.Font.SourceSans
+flingDescription.TextSize = 12
+flingDescription.TextXAlignment = Enum.TextXAlignment.Left
+flingDescription.TextWrapped = true
+flingDescription.Parent = flingFrame
+
+-- Fling Variables
+local flingEnabled = false
+local touchConnection = nil
+
+-- Fling Functionality
+local function getPlayerFromPart(part)
+    for _, otherPlayer in ipairs(Players:GetPlayers()) do
+        if otherPlayer.Character and part:IsDescendantOf(otherPlayer.Character) then
+            return otherPlayer
+        end
+    end
+    return nil
+end
+
+local function flingTarget(target)
+    if not target or not target.Character then return end
+    
+    local rootPart = target.Character:FindFirstChild("HumanoidRootPart")
+    if not rootPart then return end
+    
+    -- Create fling force
+    local bodyVelocity = Instance.new("BodyVelocity")
+    bodyVelocity.Velocity = Vector3.new(math.random(-5000, 5000), math.random(5000, 10000), math.random(-5000, 5000))
+    bodyVelocity.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+    bodyVelocity.P = math.huge
+    bodyVelocity.Parent = rootPart
+    
+    -- Remove after short time
+    game:GetService("Debris"):AddItem(bodyVelocity, 0.5)
+    
+    -- Visual effect
+    local sparkles = Instance.new("Sparkles")
+    sparkles.Parent = rootPart
+    game:GetService("Debris"):AddItem(sparkles, 1)
+end
+
+-- Touch to fling function
+local function onTouchInput(input)
+    if not flingEnabled or input.UserInputType ~= Enum.UserInputType.Touch then return end
+    
+    local target = input.Target
+    if target then
+        local targetPlayer = getPlayerFromPart(target)
+        if targetPlayer and targetPlayer ~= player then
+            flingTarget(targetPlayer)
+        end
+    end
+end
+
+-- Toggle Fling
+flingToggle.MouseButton1Click:Connect(function()
+    flingEnabled = not flingEnabled
+    
+    if flingEnabled then
+        flingToggle.Text = "ON"
+        flingToggle.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+        
+        -- Connect touch input
+        touchConnection = UserInputService.TouchStarted:Connect(onTouchInput)
+    else
+        flingToggle.Text = "OFF"
+        flingToggle.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+        
+        -- Disconnect touch input
+        if touchConnection then
+            touchConnection:Disconnect()
+            touchConnection = nil
+        end
+    end
+end)
+
+-- Tab Switching
+homeButton.MouseButton1Click:Connect(function()
+    homeButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    combatButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    combatContent.Visible = false
+end)
+
+combatButton.MouseButton1Click:Connect(function()
+    combatButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    homeButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    combatContent.Visible = true
+end)
+
+-- Close button
+closeButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- Auto-resize scrolling frame
+combatLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    combatContent.CanvasSize = UDim2.new(0, 0, 0, combatLayout.AbsoluteContentSize.Y)
+end)
+
+-- Mobile optimization
+UserInputService.WindowFocusReleased:Connect(function()
+    -- Pause fling when window loses focus
+    if flingEnabled then
+        flingEnabled = false
+        flingToggle.Text = "OFF"
+        flingToggle.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+        if touchConnection then
+            touchConnection:Disconnect()
+            touchConnection = nil
+        end
+    end
+end)
+
+print("UB Hub Mobile loaded! Touch any player to fling them.")
+
+return UBHubMobile
